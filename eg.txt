@@ -1,0 +1,23 @@
+表达式追踪：n+x*(m+y)
+
+parse_expr() 被调用
+  │
+  ├─ left = parse_term()
+  │    ├─ parse_factor() → "n"
+  │    └─ 下一个是 '+'，不是 * 或 /，返回 "n"
+  │
+  ├─ 当前 token = '+'，进入 while
+  ├─ consume('+')
+  ├─ right = parse_term()
+  │    ├─ parse_factor() → "x"
+  │    ├─ 下一个是 '*'，进入 while
+  │    ├─ consume('*')
+  │    ├─ parse_factor() → "(" → parse_expr() 递归
+  │    │    ├─ parse_term() → "m"
+  │    │    ├─ '+' → parse_term() → "y"
+  │    │    └─ 返回 T1(m+y 的结果)
+  │    ├─ emit('*', 'x', 'T1', 'T2')
+  │    └─ 返回 "T2"
+  │
+  ├─ emit('+', 'n', 'T2', 'T3')
+  └─ 返回 "T3"

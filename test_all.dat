@@ -1,0 +1,10 @@
+if a < b and c <= d and e <> f and not (g = h) then
+    x := a + b
+else
+    while (m >= n) or (p > q) do
+        begin
+            if not (r < s) then
+                y := y - 1
+            else
+                z := u * v / w
+        end
